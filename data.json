@@ -251,28 +251,6 @@
       "targets": ["light.kitchen_sink"]
     }
   ],
-  "multiLightDimmers": [
-    {
-      "id": "dan_bedroom_dimmer",
-      "name": "Dan bedroom dimmer",
-      "sr5br_device": "914fcb86c13b87455e78286bfd0f077c",
-      "light_1": "light.bedroom_lamp_left",
-      "light_2": "light.bedroom_lamp_right",
-      "light_3": "light.bedroom_cupboard_light",
-      "light_4": "light.bedroom_ceiling_light",
-      "light_group": "light.bedroom_lights"
-    },
-    {
-      "id": "katie_bedroom_dimmer",
-      "name": "Katie bedroom dimmer",
-      "sr5br_device": "22a8a807f800b25663a23024b121a4a6",
-      "light_1": "light.bedroom_lamp_left",
-      "light_2": "light.bedroom_lamp_right",
-      "light_3": "light.bedroom_cupboard_light",
-      "light_4": "light.bedroom_ceiling_light",
-      "light_group": "light.bedroom_lights"
-    }
-  ],
   "waste_collections": [
     {
       "entity": "sensor.kingsclere_waste",
