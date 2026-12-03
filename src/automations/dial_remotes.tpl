@@ -14,6 +14,9 @@
         percentage: 50
 
 - alias: "{{ x.name }}: lamp rotate"
+  mode: queued
+  max: 3
+  max_exceeded: silent
   trigger:
     - platform: device
       domain: zha
