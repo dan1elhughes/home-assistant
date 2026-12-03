@@ -10,6 +10,31 @@ views:
         entity: sensor.envoy_122322027694_battery
       - type: entity
         entity: sensor.predbat_intent
+      {% set appliance_badges = [
+        { entity: 'sensor.dishwasher_rinse_aid_nearly_empty', name: 'Rinse aid', icon: 'mdi:sparkles', state: ['present', 'confirmed'] },
+        { entity: 'sensor.dishwasher_salt_nearly_empty', name: 'Salt', icon: 'mdi:shaker-outline', state: ['present', 'confirmed'] },
+        { entity: 'sensor.washer_dryer_poor_i_dos_1_fill_level', name: 'Laundry liquid', icon: 'mdi:soap', state: ['present', 'confirmed'] },
+        { entity: 'sensor.washer_dryer_poor_i_dos_2_fill_level', name: 'Softener', icon: 'mdi:soap', state: ['present', 'confirmed'] },
+        { entity: 'sensor.dehumidifier_water_level', name: 'Dehumidifier water', icon: 'mdi:water-outline', state: ['empty'] },
+        { entity: 'sensor.upstairs_error', name: 'Upstairs error', icon: 'mdi:alert-circle', state_not: ['OK', 'unavailable', 'unknown'] },
+        { entity: 'sensor.downstairs_error', name: 'Downstairs error', icon: 'mdi:alert-circle', state_not: ['OK', 'unavailable', 'unknown'] }
+      ] %}
+      {% for b in appliance_badges %}
+      - type: entity
+        entity: {{ b.entity }}
+        name: {{ b.name }}
+        icon: {{ b.icon }}
+        show_name: true
+        color: red
+        visibility:
+          - condition: state
+            entity: {{ b.entity }}
+            {% if b.state %}
+            state: {{ b.state | dump | safe }}
+            {% else %}
+            state_not: {{ b.state_not | dump | safe }}
+            {% endif %}
+      {% endfor %}
     sections:
       - type: grid
         cards:
