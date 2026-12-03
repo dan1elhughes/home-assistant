@@ -10,16 +10,39 @@ views:
         entity: sensor.envoy_122322027694_battery
       - type: entity
         entity: sensor.predbat_intent
-      {% set appliance_badges = [
+      {% set alert_badges = [
         { entity: 'sensor.dishwasher_rinse_aid_nearly_empty', name: 'Dishwasher rinse aid', icon: 'mdi:sparkles', state: ['present', 'confirmed'] },
         { entity: 'sensor.dishwasher_salt_nearly_empty', name: 'Dishwasher salt', icon: 'mdi:shaker-outline', state: ['present', 'confirmed'] },
         { entity: 'sensor.washer_dryer_poor_i_dos_1_fill_level', name: 'Washer laundry liquid', icon: 'mdi:soap', state: ['present', 'confirmed'] },
         { entity: 'sensor.washer_dryer_poor_i_dos_2_fill_level', name: 'Washer fabric softener', icon: 'mdi:soap', state: ['present', 'confirmed'] },
         { entity: 'sensor.dehumidifier_water_level', name: 'Dehumidifier water tank', icon: 'mdi:water-outline', state: ['empty'] },
         { entity: 'sensor.upstairs_error', name: 'Upstairs vacuum error', icon: 'mdi:robot-vacuum-alert', state_not: ['OK', 'unavailable', 'unknown'] },
-        { entity: 'sensor.downstairs_error', name: 'Downstairs vacuum error', icon: 'mdi:robot-vacuum-alert', state_not: ['OK', 'unavailable', 'unknown'] }
+        { entity: 'sensor.downstairs_error', name: 'Downstairs vacuum error', icon: 'mdi:robot-vacuum-alert', state_not: ['OK', 'unavailable', 'unknown'] },
+        { entity: 'binary_sensor.leak_sensor_kitchen_sink_moisture', name: 'Kitchen sink leak', icon: 'mdi:water-alert', state: ['on'] },
+        { entity: 'binary_sensor.bath_leak_sensor_moisture', name: 'Bath leak', icon: 'mdi:water-alert', state: ['on'] },
+        { entity: 'binary_sensor.dehumidifier_sensor', name: 'Dehumidifier leak', icon: 'mdi:water-alert', state: ['on'] },
+        { entity: 'binary_sensor.side_smoke_alarm_detected', name: 'Side camera heard smoke alarm', icon: 'mdi:smoke-detector-alert', state: ['on'] },
+        { entity: 'binary_sensor.side_co_alarm_detected', name: 'Side camera heard CO alarm', icon: 'mdi:molecule-co', state: ['on'] },
+        { entity: 'binary_sensor.garden_smoke_alarm_detected', name: 'Garden camera heard smoke alarm', icon: 'mdi:smoke-detector-alert', state: ['on'] },
+        { entity: 'binary_sensor.garden_co_alarm_detected', name: 'Garden camera heard CO alarm', icon: 'mdi:molecule-co', state: ['on'] },
+        { entity: 'sensor.bedroom_bedroom_heater_fault', name: 'Bedroom heater fault', icon: 'mdi:radiator-off', state: ['tip_over', 'other'] },
+        { entity: 'sensor.conservatory_conservatory_heater_fault', name: 'Conservatory heater fault', icon: 'mdi:radiator-off', state: ['tip_over', 'other'] },
+        { entity: 'sensor.office_office_ac_filter_status', name: 'Office AC filter', icon: 'mdi:air-filter', state: ['wash', 'replace'] },
+        { entity: 'sensor.garden_barn_ac_filter_status', name: 'Barn AC filter', icon: 'mdi:air-filter', state: ['wash', 'replace'] },
+        { entity: 'sensor.office_office_ac_alarm_code', name: 'Office AC alarm', icon: 'mdi:air-conditioner', state_not: ['none', 'unavailable', 'unknown'] },
+        { entity: 'sensor.garden_barn_ac_alarm_code', name: 'Barn AC alarm', icon: 'mdi:air-conditioner', state_not: ['none', 'unavailable', 'unknown'] },
+        { entity: 'sensor.garden_barn_ac_self_check_error', name: 'Barn AC self-check error', icon: 'mdi:air-conditioner', state_not: ['DA_ERROR_NONE', 'unavailable', 'unknown'] },
+        { entity: 'binary_sensor.heated_airer_overheating', name: 'Heated airer overheating', icon: 'mdi:hanger', state: ['on'] },
+        { entity: 'binary_sensor.heated_airer_overpowering', name: 'Heated airer overpowering', icon: 'mdi:hanger', state: ['on'] },
+        { entity: 'binary_sensor.heated_airer_overvoltage', name: 'Heated airer overvoltage', icon: 'mdi:hanger', state: ['on'] },
+        { entity: 'binary_sensor.heated_airer_overcurrent', name: 'Heated airer overcurrent', icon: 'mdi:hanger', state: ['on'] },
+        { entity: 'binary_sensor.a1_hms_errors', name: '3D printer HMS error', icon: 'mdi:printer-3d-nozzle-alert', state: ['on'] },
+        { entity: 'binary_sensor.a1_print_error', name: '3D printer print error', icon: 'mdi:printer-3d-nozzle-alert', state: ['on'] },
+        { entity: 'sensor.river_2_max_mppt_fault', name: 'River 2 Max solar input fault', icon: 'mdi:battery-alert', state_not: ['No active DC fault', 'unavailable', 'unknown'] },
+        { entity: 'sensor.office_homelab_ups_alarms', name: 'Homelab UPS alarm', icon: 'mdi:power-plug-battery', state_not: ['', 'unavailable', 'unknown'] },
+        { entity: 'binary_sensor.ucg_max_ssd_1', name: 'UCG Max SSD problem', icon: 'mdi:harddisk', state: ['on'] }
       ] %}
-      {% for b in appliance_badges %}
+      {% for b in alert_badges %}
       - type: entity
         entity: {{ b.entity }}
         name: {{ b.name }}
