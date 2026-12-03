@@ -11,13 +11,13 @@ views:
       - type: entity
         entity: sensor.predbat_intent
       {% set appliance_badges = [
-        { entity: 'sensor.dishwasher_rinse_aid_nearly_empty', name: 'Rinse aid', icon: 'mdi:sparkles', state: ['present', 'confirmed'] },
-        { entity: 'sensor.dishwasher_salt_nearly_empty', name: 'Salt', icon: 'mdi:shaker-outline', state: ['present', 'confirmed'] },
-        { entity: 'sensor.washer_dryer_poor_i_dos_1_fill_level', name: 'Laundry liquid', icon: 'mdi:soap', state: ['present', 'confirmed'] },
-        { entity: 'sensor.washer_dryer_poor_i_dos_2_fill_level', name: 'Softener', icon: 'mdi:soap', state: ['present', 'confirmed'] },
-        { entity: 'sensor.dehumidifier_water_level', name: 'Dehumidifier water', icon: 'mdi:water-outline', state: ['empty'] },
-        { entity: 'sensor.upstairs_error', name: 'Upstairs error', icon: 'mdi:alert-circle', state_not: ['OK', 'unavailable', 'unknown'] },
-        { entity: 'sensor.downstairs_error', name: 'Downstairs error', icon: 'mdi:alert-circle', state_not: ['OK', 'unavailable', 'unknown'] }
+        { entity: 'sensor.dishwasher_rinse_aid_nearly_empty', name: 'Dishwasher rinse aid', icon: 'mdi:sparkles', state: ['present', 'confirmed'] },
+        { entity: 'sensor.dishwasher_salt_nearly_empty', name: 'Dishwasher salt', icon: 'mdi:shaker-outline', state: ['present', 'confirmed'] },
+        { entity: 'sensor.washer_dryer_poor_i_dos_1_fill_level', name: 'Washer laundry liquid', icon: 'mdi:soap', state: ['present', 'confirmed'] },
+        { entity: 'sensor.washer_dryer_poor_i_dos_2_fill_level', name: 'Washer fabric softener', icon: 'mdi:soap', state: ['present', 'confirmed'] },
+        { entity: 'sensor.dehumidifier_water_level', name: 'Dehumidifier water tank', icon: 'mdi:water-outline', state: ['empty'] },
+        { entity: 'sensor.upstairs_error', name: 'Upstairs vacuum error', icon: 'mdi:robot-vacuum-alert', state_not: ['OK', 'unavailable', 'unknown'] },
+        { entity: 'sensor.downstairs_error', name: 'Downstairs vacuum error', icon: 'mdi:robot-vacuum-alert', state_not: ['OK', 'unavailable', 'unknown'] }
       ] %}
       {% for b in appliance_badges %}
       - type: entity
@@ -483,10 +483,10 @@ views:
             icon: mdi:water-outline
           - type: tile
             entity: sensor.upstairs_error
-            name: Upstairs error
+            name: Upstairs vacuum error
           - type: tile
             entity: sensor.downstairs_error
-            name: Downstairs error
+            name: Downstairs vacuum error
 
   - type: sections
     max_columns: 4
