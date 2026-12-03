@@ -251,6 +251,15 @@
       "targets": ["light.kitchen_sink"]
     }
   ],
+  "dialRemotes": [
+    {
+      "id": "dan_dial",
+      "name": "Dan dial",
+      "sr5br_device": "914fcb86c13b87455e78286bfd0f077c",
+      "fan": "fan.dining_room_downstairs_fan",
+      "light": "light.living_room_small_lamp"
+    }
+  ],
   "waste_collections": [
     {
       "entity": "sensor.kingsclere_waste",
