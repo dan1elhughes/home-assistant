@@ -207,7 +207,7 @@ views:
           {%- set weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] %}
           {%- set ns = namespace(items=[]) %}
           {%- for name, entity in cars %}
-            {%- set planned = state_attr(entity, 'planned_dispatches') | default([]) %}
+            {%- set planned = state_attr(entity, 'planned_dispatches') or [] %}
             {%- for d in planned | sort(attribute='start') %}
               {%- set s = d.start | as_datetime %}
               {%- set e = d.end | as_datetime %}
