@@ -51,7 +51,7 @@
       target:
         entity_id: {{ x.light }}
       data:
-        brightness_step_pct: "{% raw %}{{ 10 if trigger.id == 'right' else -10 }}{% endraw %}"
+        brightness_step_pct: "{% raw %}{{ 5 if trigger.id == 'right' else -5 }}{% endraw %}"
 
 - alias: "{{ x.name }}: fan ramp down"
   trigger:
