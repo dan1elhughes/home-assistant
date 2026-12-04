@@ -18,7 +18,7 @@
       target:
         entity_id: light.bedroom_lamp_left
       data:
-        brightness_pct: 20
+        brightness_pct: 5
 
 - alias: Wake up lights (Dan)
   mode: single
