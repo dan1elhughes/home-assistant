@@ -1,3 +1,29 @@
+{# Night = after sunset until 08:00. Day = 08:00 until sunset. #}
+{% macro night(pad) %}
+{{ pad }}- condition: or
+{{ pad }}  conditions:
+{{ pad }}    - condition: sun
+{{ pad }}      after: sunset
+{{ pad }}    - condition: time
+{{ pad }}      before: "08:00:00"
+{%- endmacro -%}
+
+{% macro day(pad) %}
+{{ pad }}- condition: not
+{{ pad }}  conditions:
+{{- night(pad ~ "    ") }}
+{%- endmacro -%}
+
+{% macro off_action(pad, entry) %}
+{{ pad }}- action: {{ "light.turn_on" if entry.off_brightness else "light.turn_off" }}
+{{ pad }}  target:
+{{ pad }}    entity_id: {{ entry.light }}
+{%- if entry.off_brightness %}
+{{ pad }}  data:
+{{ pad }}    brightness_pct: {{ entry.off_brightness }}
+{%- endif %}
+{%- endmacro -%}
+
 {% macro lights(entry) -%}
 ### {{ entry.name }} ###
 - alias: "{{ entry.name }} automatic lights on"
@@ -10,33 +36,25 @@
     {%- endfor %}
   {%- if entry.night_only %}
   condition:
-    - condition: state
-      entity_id: sun.sun
-      state: "below_horizon"
+    {{- night("    ") }}
   {%- endif %}
   action:
     {%- if entry.day_brightness and entry.night_brightness and entry.day_brightness != entry.night_brightness %}
     - choose:
         - conditions:
-            - condition: state
-              entity_id: sun.sun
-              state: "above_horizon"
-          sequence:
-            - action: light.turn_on
-              target:
-                entity_id: {{ entry.light }}
-              data:
-                brightness_pct: {{ entry.day_brightness }}
-        - conditions:
-            - condition: state
-              entity_id: sun.sun
-              state: "below_horizon"
+            {{- night("            ") }}
           sequence:
             - action: light.turn_on
               target:
                 entity_id: {{ entry.light }}
               data:
                 brightness_pct: {{ entry.night_brightness }}
+      default:
+        - action: light.turn_on
+          target:
+            entity_id: {{ entry.light }}
+          data:
+            brightness_pct: {{ entry.day_brightness }}
     {%- elif entry.day_brightness %}
     - action: light.turn_on
       target:
@@ -49,7 +67,32 @@
         entity_id: {{ entry.light }}
     {%- endif %}
 
-- alias: "{{ entry.name }} automatic lights off"
+- alias: "{{ entry.name }} automatic lights off at night"
+  mode: single
+  trigger:
+    {%- for sensor in entry.triggers %}
+    - platform: state
+      entity_id: {{ sensor }}
+      to: "off"
+      for:
+        minutes: 2
+    {%- endfor %}
+  condition:
+    {%- for sensor in entry.triggers %}
+    - condition: state
+      entity_id: {{ sensor }}
+      state: "off"
+    {%- endfor %}
+    {{- night("    ") }}
+    {%- if entry.off_brightness and entry.off_at %}
+    - condition: time
+      before: "{{ entry.off_at }}"
+    {%- endif %}
+  action:
+    {{- off_action("    ", entry) }}
+{%- if not entry.night_only %}
+
+- alias: "{{ entry.name }} automatic lights off during the day"
   mode: single
   trigger:
     {%- for sensor in entry.triggers %}
@@ -65,27 +108,14 @@
       entity_id: {{ sensor }}
       state: "off"
     {%- endfor %}
-    {%- if entry.night_only %}
-    - condition: state
-      entity_id: sun.sun
-      state: "below_horizon"
-    {%- endif %}
+    {{- day("    ") }}
     {%- if entry.off_brightness and entry.off_at %}
     - condition: time
       before: "{{ entry.off_at }}"
     {%- endif %}
   action:
-    {%- if entry.off_brightness %}
-    - action: light.turn_on
-      target:
-        entity_id: {{ entry.light }}
-      data:
-        brightness_pct: {{ entry.off_brightness }}
-    {%- else %}
-    - action: light.turn_off
-      target:
-        entity_id: {{ entry.light }}
-    {%- endif %}
+    {{- off_action("    ", entry) }}
+{%- endif %}
 {%- if entry.sunset %}
 
 - alias: "{{ entry.name }} automatic lights on at sunset"
@@ -109,9 +139,7 @@
       at: "{{ entry.off_at }}"
   {%- if entry.night_only %}
   condition:
-    - condition: state
-      entity_id: sun.sun
-      state: "below_horizon"
+    {{- night("    ") }}
   {%- endif %}
   action:
     - action: light.turn_off
