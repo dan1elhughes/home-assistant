@@ -726,8 +726,8 @@ views:
               # One tile per device: the entity named like the device, else the
               # shortest-named entity in the first matching main-control domain,
               # else a switch named "<device> Power". Device-less entities also
-              # show. The room light group, its HA buckets and their members are
-              # covered by the group tile, so they never show here.
+              # show. The room light group, the ceiling entries and their
+              # members never show as tiles.
               template: |
                 {% raw %}
                 {%- set skip = ['sensor', 'binary_sensor', 'number', 'select', 'button', 'update', 'device_tracker', 'event', 'image'] -%}
@@ -741,6 +741,9 @@ views:
                     {%- set covered.l = covered.l + [b] + (state_attr(b, 'entity_id') or []) -%}
                   {%- endfor -%}
                 {%- endif -%}
+                {%- for c in {% endraw %}{{ (room.ceiling or []) | dump | safe }}{% raw %} -%}
+                  {%- set covered.l = covered.l + [c] + (state_attr(c, 'entity_id') or []) -%}
+                {%- endfor -%}
                 {%- set ns = namespace(out=[]) -%}
                 {%- for e in in_area if not device_id(e) and not is_hidden_entity(e) and e not in covered.l -%}
                   {%- set ns.out = ns.out + [e] -%}

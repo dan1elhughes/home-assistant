@@ -45,22 +45,27 @@
     },
     "light.bedroom_lights": {
       "entities": [
-        "light.bedroom_lamps",
-        "light.bedroom_bed",
-        "light.bedroom_cupboard"
+        "light.bedroom_lamp_left",
+        "light.bedroom_lamp_right",
+        "light.bedroom_cupboard_light",
+        "light.dan_bed_light"
       ],
       "name": "Bedroom lights"
     },
     "light.garden_lighting": {
-      "entities": ["light.garden"],
+      "entities": [
+        "light.garden_lights",
+        "light.patio_light",
+        "light.side_light"
+      ],
       "name": "Garden lighting"
     },
     "light.dining_room_lights": {
-      "entities": ["light.dining_room_counter", "light.dining_room_plants"],
+      "entities": ["light.kitchen_counter", "light.dining_room_plant_light"],
       "name": "Dining room lights"
     },
     "light.kitchen_lights": {
-      "entities": ["light.kitchen"],
+      "entities": ["light.kitchen_worklights", "light.kitchen_sink"],
       "name": "Kitchen lights"
     },
     "light.living_room_lights": {
@@ -74,7 +79,11 @@
       "name": "Living room lights"
     },
     "light.office_lights": {
-      "entities": ["light.office_desk", "light.office_leds"],
+      "entities": [
+        "light.office_lamp",
+        "light.desk_light",
+        "light.office_leds_light"
+      ],
       "name": "Office lights"
     }
   },
@@ -87,10 +96,7 @@
       "id": "living_room",
       "icon": "mdi:sofa",
       "lights": "light.living_room_lights",
-      "ceiling": [
-        "light.living_room_front_ceiling_light",
-        "light.living_room_rear_ceiling_light"
-      ],
+      "ceiling": ["light.living_room_ceiling_lights"],
       "name": "Living room",
       "badges": ["climate.central_heating"],
       "co2_sensor": "apollo_msr_2_15c4e4"
