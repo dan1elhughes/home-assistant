@@ -64,7 +64,13 @@
       "name": "Kitchen lights"
     },
     "light.living_room_lights": {
-      "entities": ["light.living_room_lamps", "light.living_room_tv"],
+      "entities": [
+        "light.living_room_lamp",
+        "light.living_room_side_light",
+        "light.side_table",
+        "light.living_room_tree_lights",
+        "light.tv_light"
+      ],
       "name": "Living room lights"
     },
     "light.office_lights": {
