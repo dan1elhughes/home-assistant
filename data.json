@@ -57,7 +57,7 @@
       "id": "bedroom",
       "icon": "mdi:bed",
       "lights": "light.bedroom_lights",
-      "ceiling": ["light.bedroom_ceiling_light"],
+      "ceiling": ["light.bedroom_ceiling_lights"],
       "name": "Bedroom",
       "badges": [
         "sensor.aranet_sensor_temperature",
@@ -79,7 +79,7 @@
         "sensor.katie_s_room_sensor_temperature",
         "sensor.katie_s_room_sensor_humidity"
       ],
-      "ceiling": ["light.katie_s_room_ceiling_light"]
+      "ceiling": ["light.katie_s_room_ceiling_lights"]
     },
     {
       "id": "kitchen",
@@ -101,7 +101,7 @@
       "id": "office",
       "icon": "mdi:monitor",
       "lights": "light.office_lights",
-      "ceiling": ["light.office_ceiling_light"],
+      "ceiling": ["light.office_ceiling_lights"],
       "name": "Office",
       "badges": ["climate.office_office_ac"],
       "co2_sensor": "apollo_msr_2_1517ac"
@@ -145,21 +145,21 @@
       "id": "hallway",
       "icon": "mdi:door",
       "name": "Hallway",
-      "ceiling": ["light.hallway_ceiling_light"],
+      "ceiling": ["light.hallway_ceiling_lights"],
       "badges": ["sensor.hallway_motion_sensor_temperature"]
     },
     {
       "id": "landing",
       "icon": "mdi:stairs",
       "name": "Landing",
-      "ceiling": ["light.landing_ceiling_light"],
+      "ceiling": ["light.landing_ceiling_lights"],
       "badges": ["sensor.landing_motion_sensor_temperature"]
     },
     {
       "id": "utility_room",
       "icon": "mdi:toolbox",
       "name": "Utility room",
-      "ceiling": ["light.utility_room_ceiling_light"]
+      "ceiling": ["light.utility_room_ceiling_lights"]
     },
     {
       "id": "garage",
