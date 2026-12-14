@@ -38,55 +38,6 @@
       "double_off": "light.bedroom_lights"
     }
   ],
-  "groups": {
-    "light.front_lights": {
-      "entities": ["light.driveway_light", "light.front_door_light"],
-      "name": "Front lights"
-    },
-    "light.bedroom_lights": {
-      "entities": [
-        "light.bedroom_lamp_left",
-        "light.bedroom_lamp_right",
-        "light.bedroom_cupboard_light",
-        "light.dan_bed_light"
-      ],
-      "name": "Bedroom lights"
-    },
-    "light.garden_lighting": {
-      "entities": [
-        "light.garden_lights",
-        "light.patio_light",
-        "light.side_light"
-      ],
-      "name": "Garden lighting"
-    },
-    "light.dining_room_lights": {
-      "entities": ["light.kitchen_counter", "light.dining_room_plant_light"],
-      "name": "Dining room lights"
-    },
-    "light.kitchen_lights": {
-      "entities": ["light.kitchen_worklights", "light.kitchen_sink"],
-      "name": "Kitchen lights"
-    },
-    "light.living_room_lights": {
-      "entities": [
-        "light.living_room_lamp",
-        "light.living_room_side_light",
-        "light.side_table",
-        "light.living_room_tree_lights",
-        "light.tv_light"
-      ],
-      "name": "Living room lights"
-    },
-    "light.office_lights": {
-      "entities": [
-        "light.office_lamp",
-        "light.desk_light",
-        "light.office_leds_light"
-      ],
-      "name": "Office lights"
-    }
-  },
   "people": ["person.dan", "person.katie", "person.guest"],
   "rooms": [
     {
