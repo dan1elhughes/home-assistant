@@ -725,14 +725,24 @@ views:
             filter:
               # One tile per device: the entity named like the device, else the
               # shortest-named entity in the first matching main-control domain,
-              # else a switch named "<device> Power". Device-less entities also show.
+              # else a switch named "<device> Power". Device-less entities also
+              # show. The room light group, its HA buckets and their members are
+              # covered by the group tile, so they never show here.
               template: |
                 {% raw %}
                 {%- set skip = ['sensor', 'binary_sensor', 'number', 'select', 'button', 'update', 'device_tracker', 'event', 'image'] -%}
                 {%- set prio = ['climate', 'humidifier', 'fan', 'vacuum', 'cover', 'lock', 'media_player', 'water_heater', 'plant'] -%}
                 {%- set in_area = area_entities('{% endraw %}{{ room.id }}{% raw %}') -%}
+                {%- set covered = namespace(l=[]) -%}
+                {%- set rlight = '{% endraw %}{{ room.lights or '' }}{% raw %}' -%}
+                {%- if rlight -%}
+                  {%- set covered.l = covered.l + [rlight] -%}
+                  {%- for b in state_attr(rlight, 'entity_id') or [] -%}
+                    {%- set covered.l = covered.l + [b] + (state_attr(b, 'entity_id') or []) -%}
+                  {%- endfor -%}
+                {%- endif -%}
                 {%- set ns = namespace(out=[]) -%}
-                {%- for e in in_area if not device_id(e) and not is_hidden_entity(e) -%}
+                {%- for e in in_area if not device_id(e) and not is_hidden_entity(e) and e not in covered.l -%}
                   {%- set ns.out = ns.out + [e] -%}
                 {%- endfor -%}
                 {%- for dev in area_devices('{% endraw %}{{ room.id }}{% raw %}') -%}
@@ -751,7 +761,7 @@ views:
                   {%- for e in es if t.pick is none and e.split('.')[0] == 'switch' and state_attr(e, 'friendly_name') == dname ~ ' Power' -%}
                     {%- set t.pick = e -%}
                   {%- endfor -%}
-                  {%- if t.pick and t.pick not in ns.out -%}
+                  {%- if t.pick and t.pick not in ns.out and t.pick not in covered.l -%}
                     {%- set ns.out = ns.out + [t.pick] -%}
                   {%- endif -%}
                 {%- endfor -%}
@@ -765,12 +775,6 @@ views:
                 - entity_category: config
                 - entity_category: diagnostic
                 - hidden_by: /.+/
-                {% if room.lights %}
-                - entity_id: {{ room.lights }}
-                {% for id in groups[room.lights].entities %}
-                - entity_id: {{ id }}
-                {% endfor %}
-                {% endif %}
                 {% for id in room.ceiling %}
                 - entity_id: {{ id }}
                 {% endfor %}

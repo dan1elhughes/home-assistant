@@ -45,44 +45,30 @@
     },
     "light.bedroom_lights": {
       "entities": [
-        "light.bedroom_lamp_left",
-        "light.bedroom_lamp_right",
-        "light.bedroom_cupboard_light",
-        "light.dan_bed_light"
+        "light.bedroom_lamps",
+        "light.bedroom_bed",
+        "light.bedroom_cupboard"
       ],
       "name": "Bedroom lights"
     },
     "light.garden_lighting": {
-      "entities": [
-        "light.garden_lights",
-        "light.patio_light",
-        "light.side_light"
-      ],
+      "entities": ["light.garden"],
       "name": "Garden lighting"
     },
     "light.dining_room_lights": {
-      "entities": ["light.kitchen_counter", "light.dining_room_plant_light"],
+      "entities": ["light.dining_room_counter", "light.dining_room_plants"],
       "name": "Dining room lights"
     },
     "light.kitchen_lights": {
-      "entities": ["light.kitchen_worklights", "light.kitchen_sink"],
+      "entities": ["light.kitchen"],
       "name": "Kitchen lights"
     },
     "light.living_room_lights": {
-      "entities": [
-        "light.living_room_lamp",
-        "light.living_room_side_light",
-        "light.side_table",
-        "light.tv_light"
-      ],
+      "entities": ["light.living_room_lamps", "light.living_room_tv"],
       "name": "Living room lights"
     },
     "light.office_lights": {
-      "entities": [
-        "light.office_lamp",
-        "light.desk_light",
-        "light.office_leds_light"
-      ],
+      "entities": ["light.office_desk", "light.office_leds"],
       "name": "Office lights"
     }
   },
