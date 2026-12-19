@@ -6,12 +6,3 @@ active_room:
     - {{ room.id }}
     {% endfor %}
     - out
-
-charger_mode:
-  name: Charger mode
-  icon: mdi:car-electric
-  options:
-    - Fast
-    - ID3
-    - Zoe
-    - "Off"

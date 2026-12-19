@@ -530,15 +530,6 @@ views:
                   action: more-info
                 entity: sensor.myenergi_zappi_charge_added_session
           - type: tile
-            entity: input_select.charger_mode
-            name: Charger mode
-            hide_state: true
-            features_position: inline
-            features:
-              - type: select-options
-            grid_options:
-              columns: full
-          - type: tile
             entity: select.myenergi_zappi_charge_mode
             name: Zappi mode
           - type: tile
@@ -557,18 +548,6 @@ views:
                 tap_action:
                   action: more-info
                 entity: sensor.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_state_of_charge
-          - type: tile
-            entity: script.charge_id3
-            name: Charge ID3
-            icon: mdi:car
-            hide_state: true
-            tap_action:
-              action: perform-action
-              perform_action: script.turn_on
-              target:
-                entity_id: script.charge_id3
-            grid_options:
-              columns: full
           - type: tile
             entity: switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge
             name: Smart charge
@@ -599,44 +578,6 @@ views:
             features_position: inline
             features:
               - type: select-options
-            grid_options:
-              columns: full
-          - type: tile
-            entity: input_boolean.id3_auto_increment_charge_target
-            name: Auto increment
-            visibility:
-              - condition: state
-                entity: switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge
-                state: 'on'
-            features_position: inline
-            features:
-              - type: toggle
-          - type: tile
-            entity: input_number.id3_charge_target_increment
-            name: Increment
-            visibility:
-              - condition: state
-                entity: switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge
-                state: 'on'
-              - condition: state
-                entity: input_boolean.id3_auto_increment_charge_target
-                state: 'on'
-            features_position: inline
-            features:
-              - type: numeric-input
-                style: slider
-            grid_options:
-              columns: full
-          - type: tile
-            entity: input_datetime.id3_charge_target_increment_time
-            name: Increment time
-            visibility:
-              - condition: state
-                entity: switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge
-                state: 'on'
-              - condition: state
-                entity: input_boolean.id3_auto_increment_charge_target
-                state: 'on'
             grid_options:
               columns: full
 

@@ -84,14 +84,6 @@ predbat_max_enphase_schedules:
   step: 1
   icon: mdi:calendar-sync
 
-id3_charge_target_increment:
-  name: ID3 charge target increment
-  min: 1
-  max: 20
-  step: 1
-  unit_of_measurement: "%"
-  icon: mdi:battery-plus
-
 zoe_charge_target:
   name: Zoe charge target
   min: 5
@@ -100,14 +92,6 @@ zoe_charge_target:
   initial: 80
   unit_of_measurement: "%"
   icon: mdi:battery-charging-80
-
-zoe_charge_target_increment:
-  name: Zoe charge target increment
-  min: 1
-  max: 20
-  step: 1
-  unit_of_measurement: "%"
-  icon: mdi:battery-plus
 
 integration_reload_attempts:
   name: Integration reload attempts

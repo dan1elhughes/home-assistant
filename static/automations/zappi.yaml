@@ -1,118 +1,70 @@
-- alias: "Select Zoe charger mode when plugged in at home"
-  mode: single
-  trigger:
-    - platform: template
-      value_template: >-
-        {{ is_state('binary_sensor.wp22lxc_plug', 'on')
-           and is_state('device_tracker.wp22lxc_location', 'home') }}
-  action:
-    - action: input_select.select_option
-      target:
-        entity_id: input_select.charger_mode
-      data:
-        option: "Zoe"
-
 - alias: "Zappi control"
   mode: queued
   description: >-
-    Drives the Zappi from input_select.charger_mode. ID3: fast while the ID3
-    Octopus smart charge is on, otherwise fast on off-peak or Octoplus free
-    electricity. Zoe: fast on off-peak or free when the Zoe is plugged in and
-    below input_number.zoe_charge_target. Fast: charges straight away whatever
-    the price. Off: stopped. Defaults to Stopped.
+    Drives the Zappi from the Zoe plug state. When the Zoe is plugged in at
+    home, use Fast on off-peak or free electricity while the Zoe battery is
+    below input_number.zoe_charge_target, otherwise Stopped. In all other
+    cases use Fast.
   trigger:
     - platform: state
       entity_id:
         - select.myenergi_zappi_charge_mode
-        - input_select.charger_mode
-        - switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge
         - binary_sensor.wp22lxc_plug
+        - device_tracker.wp22lxc_location
         - sensor.wp22lxc_battery
         - input_number.zoe_charge_target
         - binary_sensor.octopus_energy_electricity_15p0706167_2000050773706_off_peak
         - calendar.octopus_energy_a_fad3b08a_octoplus_free_electricity_session
   action:
     - choose:
-        - alias: "ID3 charge"
+        - alias: "Zoe plugged in at home"
           conditions:
-            - alias: "Charger mode is ID3"
-              condition: state
-              entity_id: input_select.charger_mode
-              state: "ID3"
-            - condition: or
-              conditions:
-                - alias: "ID3 smart charge on"
-                  condition: state
-                  entity_id: switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge
-                  state: "on"
-                - alias: "Off-peak electricity"
-                  condition: state
-                  entity_id: binary_sensor.octopus_energy_electricity_15p0706167_2000050773706_off_peak
-                  state: "on"
-                - alias: "Octoplus free electricity session active"
-                  condition: state
-                  entity_id: calendar.octopus_energy_a_fad3b08a_octoplus_free_electricity_session
-                  state: "on"
-          sequence:
-            - alias: "Set Zappi to Fast"
-              action: select.select_option
-              target:
-                entity_id: select.myenergi_zappi_charge_mode
-              data:
-                option: "Fast"
-        - alias: "Zoe charge"
-          conditions:
-            - alias: "Charger mode is Zoe"
-              condition: state
-              entity_id: input_select.charger_mode
-              state: "Zoe"
-            - alias: "Zoe is plugged in"
-              condition: state
-              entity_id: binary_sensor.wp22lxc_plug
-              state: "on"
-            - condition: or
-              conditions:
-                - alias: "Off-peak electricity"
-                  condition: state
-                  entity_id: binary_sensor.octopus_energy_electricity_15p0706167_2000050773706_off_peak
-                  state: "on"
-                - alias: "Octoplus free electricity session active"
-                  condition: state
-                  entity_id: calendar.octopus_energy_a_fad3b08a_octoplus_free_electricity_session
-                  state: "on"
-            - alias: "Zoe is below its charge target"
+            - alias: "Zoe is plugged in at home"
               condition: template
               value_template: >-
-                {{ is_number(states('sensor.wp22lxc_battery'))
-                   and states('sensor.wp22lxc_battery') | float(0)
-                       < states('input_number.zoe_charge_target') | float(0) }}
+                {{ is_state('binary_sensor.wp22lxc_plug', 'on')
+                   and is_state('device_tracker.wp22lxc_location', 'home') }}
           sequence:
-            - alias: "Set Zappi to Fast"
-              action: select.select_option
-              target:
-                entity_id: select.myenergi_zappi_charge_mode
-              data:
-                option: "Fast"
-        - alias: "Fast charge now"
-          conditions:
-            - alias: "Charger mode is Fast"
-              condition: state
-              entity_id: input_select.charger_mode
-              state: "Fast"
-          sequence:
-            - alias: "Set Zappi to Fast"
-              action: select.select_option
-              target:
-                entity_id: select.myenergi_zappi_charge_mode
-              data:
-                option: "Fast"
+            - choose:
+                - alias: "Zoe charge"
+                  conditions:
+                    - condition: or
+                      conditions:
+                        - alias: "Off-peak electricity"
+                          condition: state
+                          entity_id: binary_sensor.octopus_energy_electricity_15p0706167_2000050773706_off_peak
+                          state: "on"
+                        - alias: "Octoplus free electricity session active"
+                          condition: state
+                          entity_id: calendar.octopus_energy_a_fad3b08a_octoplus_free_electricity_session
+                          state: "on"
+                    - alias: "Zoe is below its charge target"
+                      condition: template
+                      value_template: >-
+                        {{ is_number(states('sensor.wp22lxc_battery'))
+                           and states('sensor.wp22lxc_battery') | float(0)
+                               < states('input_number.zoe_charge_target') | float(0) }}
+                  sequence:
+                    - alias: "Set Zappi to Fast"
+                      action: select.select_option
+                      target:
+                        entity_id: select.myenergi_zappi_charge_mode
+                      data:
+                        option: "Fast"
+              default:
+                - alias: "Set Zappi to Stopped"
+                  action: select.select_option
+                  target:
+                    entity_id: select.myenergi_zappi_charge_mode
+                  data:
+                    option: "Stopped"
       default:
-        - alias: "Set Zappi to Stopped"
+        - alias: "Set Zappi to Fast"
           action: select.select_option
           target:
             entity_id: select.myenergi_zappi_charge_mode
           data:
-            option: "Stopped"
+            option: "Fast"
 
 - alias: "Notify Dan when Zappi plug state changes"
   mode: single
@@ -126,45 +78,3 @@
         message: "{{ states('sensor.myenergi_zappi_plug_status') }} at {{ now().strftime('%H:%M') }}"
         data:
           tag: "zappi-plug-status"
-
-- alias: "Reset charge mode on disconnect"
-  mode: single
-  description: >-
-    Resets the charger mode to Off and turns off the car charge controls when
-    the EV is unplugged.
-  trigger:
-    - platform: state
-      entity_id: sensor.myenergi_zappi_plug_status
-      to: "EV Disconnected"
-  condition:
-    - alias: "Something to reset"
-      condition: template
-      value_template: >-
-        {{ not is_state('input_select.charger_mode', 'Off')
-           or is_state('switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge', 'on') }}
-  action:
-    - alias: "Disable smart charge"
-      action: switch.turn_off
-      target:
-        entity_id: switch.octopus_energy_00000000_0002_4000_8020_00000008191c_intelligent_smart_charge
-    - alias: "Set charger mode to Off"
-      action: input_select.select_option
-      target:
-        entity_id: input_select.charger_mode
-      data:
-        option: "Off"
-    - alias: "Disable auto increment"
-      action: input_boolean.turn_off
-      target:
-        entity_id:
-          - input_boolean.id3_auto_increment_charge_target
-          - input_boolean.zoe_auto_increment_charge_target
-    - alias: "Notify Dan"
-      action: notify.dan
-      data:
-        title: "Smart charge"
-        message: "Auto-disabled: EV disconnected"
-        data:
-          notification_icon: "mdi:car-electric"
-          channel: "smart_charge"
-          tag: "smart_charge_disconnected"

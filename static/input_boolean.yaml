@@ -19,12 +19,4 @@ notify_on_battery_schedule_changed:
   name: Notify on battery schedule changed
   icon: mdi:bell
 
-id3_auto_increment_charge_target:
-  name: ID3 auto increment charge target
-  icon: mdi:battery-plus
-
-zoe_auto_increment_charge_target:
-  name: Zoe auto increment charge target
-  icon: mdi:battery-plus
-
 # ── End of old battery inputs ──
