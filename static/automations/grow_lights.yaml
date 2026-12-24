@@ -1,35 +1,27 @@
-- alias: "Grow lights on at 10am"
-  mode: single
+- alias: "Grow lights follow bedroom curtains"
+  mode: restart
   triggers:
-    - trigger: time
-      at: "10:00:00"
-    - trigger: homeassistant
-      event: start
+    - trigger: state
+      entity_id: cover.bedroom_curtains
+      attribute: current_position
     - trigger: state
       entity_id: light.bedroom_bedroom_shelf_power_grow_lights
       from:
         - "unavailable"
         - "unknown"
-      to: "off"
-  conditions:
-    - condition: time
-      after: "10:00:00"
-    - condition: sun
-      before: sunset
-    - condition: state
-      entity_id: light.bedroom_bedroom_shelf_power_grow_lights
-      state: "off"
-  action:
-    - action: light.turn_on
-      target:
-        entity_id: light.bedroom_bedroom_shelf_power_grow_lights
-
-- alias: "Grow lights off at sunset"
-  mode: single
-  triggers:
-    - trigger: sun
-      event: sunset
-  action:
-    - action: light.turn_off
-      target:
-        entity_id: light.bedroom_bedroom_shelf_power_grow_lights
+    - trigger: homeassistant
+      event: start
+  actions:
+    - choose:
+        - conditions:
+            - condition: template
+              value_template: >-
+                {{ state_attr('cover.bedroom_curtains', 'current_position') | int(0) > 90 }}
+          sequence:
+            - action: light.turn_on
+              target:
+                entity_id: light.bedroom_bedroom_shelf_power_grow_lights
+      default:
+        - action: light.turn_off
+          target:
+            entity_id: light.bedroom_bedroom_shelf_power_grow_lights
