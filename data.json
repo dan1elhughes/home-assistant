@@ -166,8 +166,7 @@
       "icon": "mdi:garage",
       "name": "Garage",
       "badges": [
-        "sensor.envoy_122322027694_available_battery_energy",
-        "sensor.battery_max_temperature"
+        "sensor.enphase_battery_stored_energy"
       ]
     }
   ],

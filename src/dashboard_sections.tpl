@@ -7,7 +7,7 @@ views:
     type: sections
     badges:
       - type: entity
-        entity: sensor.envoy_122322027694_battery
+        entity: sensor.enphase_battery_soc
       - type: entity
         entity: sensor.predbat_intent
       {% set alert_badges = [
@@ -461,8 +461,6 @@ views:
               exclude:
                 - name: "entity_id"
                   value: "binary_sensor.*"
-                - name: "entity_id"
-                  value: "sensor.envoy_122322027694_reserve_battery_level"
                 - name: "entity_id"
                   value: "sensor.predbat_enphase_0_reserve"
             sort:

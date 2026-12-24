@@ -2,7 +2,7 @@
   mode: single
   trigger:
     - platform: state
-      entity_id: sensor.envoy_122322027694_available_battery_energy
+      entity_id: sensor.enphase_battery_stored_energy
   condition:
     - condition: template
       # ignore initial restore or unknown -> require both states exist and numeric
