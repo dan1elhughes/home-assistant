@@ -41,8 +41,12 @@
     - action: cover.set_cover_position
       target:
         entity_id:
-          - cover.bedroom_curtains
           - cover.office_curtains
           - cover.dining_room_curtains
       data:
         position: 100
+    - action: cover.set_cover_position
+      target:
+        entity_id: cover.bedroom_curtains
+      data:
+        position: 10
