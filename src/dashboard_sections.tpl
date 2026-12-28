@@ -433,6 +433,39 @@ views:
             gap: '0'
             padding: '0'
             child-padding: '0'
+            title: "Garden lights off delay"
+            cards:
+              - type: entity
+                entity: input_datetime.garden_off_delay_night
+                name: Night
+                secondary_info: none
+              - type: entity
+                entity: input_datetime.garden_off_delay_day
+                name: Day
+                secondary_info: none
+      - type: grid
+        cards:
+          - type: custom:expander-card
+            gap: '0'
+            padding: '0'
+            child-padding: '0'
+            title: "Downstairs bathroom lights off delay"
+            cards:
+              - type: entity
+                entity: input_datetime.downstairs_bathroom_off_delay_night
+                name: Night
+                secondary_info: none
+              - type: entity
+                entity: input_datetime.downstairs_bathroom_off_delay_day
+                name: Day
+                secondary_info: none
+
+      - type: grid
+        cards:
+          - type: custom:expander-card
+            gap: '0'
+            padding: '0'
+            child-padding: '0'
             title: Batteries
             cards:
             - type: custom:auto-entities
