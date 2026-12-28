@@ -7,6 +7,8 @@
         "binary_sensor.back_door_opening",
         "binary_sensor.garden_person_detected"
       ],
+      "off_delay_night": "input_datetime.garden_off_delay_night",
+      "off_delay_day": "input_datetime.garden_off_delay_day",
       "night_only": true
     },
     {
@@ -20,6 +22,8 @@
       "name": "Downstairs bathroom",
       "light": "light.downstairs_bathroom_light",
       "triggers": ["binary_sensor.downstairs_bathroom_door"],
+      "off_delay_night": "input_datetime.downstairs_bathroom_off_delay_night",
+      "off_delay_day": "input_datetime.downstairs_bathroom_off_delay_day",
       "day_brightness": 100,
       "night_brightness": 5
     }

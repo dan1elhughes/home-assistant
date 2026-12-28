@@ -86,11 +86,12 @@ class AutomaticLightsTests(unittest.TestCase):
 
     def test_garden_off_at_night_requires_all_triggers_clear(self):
         off = self.automation("Garden automatic lights off at night")
+        delay = "{{ states('input_datetime.garden_off_delay_night') }}"
         self.assertEqual(off["trigger"], [
             {"platform": "state", "entity_id": "binary_sensor.back_door_opening",
-             "to": "off", "for": {"minutes": 2}},
+             "to": "off", "for": delay},
             {"platform": "state", "entity_id": "binary_sensor.garden_person_detected",
-             "to": "off", "for": {"minutes": 2}},
+             "to": "off", "for": delay},
         ])
         self.assertEqual(off["condition"], [
             {"condition": "state", "entity_id": "binary_sensor.back_door_opening",
@@ -104,6 +105,12 @@ class AutomaticLightsTests(unittest.TestCase):
 
     def test_downstairs_bathroom_follows_the_same_windows(self):
         night_off = self.automation("Downstairs bathroom automatic lights off at night")
-        self.assertEqual(night_off["trigger"][0]["for"], {"minutes": 2})
+        self.assertEqual(
+            night_off["trigger"][0]["for"],
+            "{{ states('input_datetime.downstairs_bathroom_off_delay_night') }}",
+        )
         day_off = self.automation("Downstairs bathroom automatic lights off during the day")
-        self.assertEqual(day_off["trigger"][0]["for"], {"minutes": 5})
+        self.assertEqual(
+            day_off["trigger"][0]["for"],
+            "{{ states('input_datetime.downstairs_bathroom_off_delay_day') }}",
+        )

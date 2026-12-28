@@ -14,6 +14,15 @@
 {{- night(pad ~ "    ") }}
 {%- endmacro -%}
 
+{% macro off_delay(pad, entry, key, default_minutes) %}
+{% if entry[key] -%}
+{{ pad }}for: "{{ '{{' }} states('{{ entry[key] }}') {{ '}}' }}"
+{%- else -%}
+{{ pad }}for:
+{{ pad }}  minutes: {{ default_minutes }}
+{%- endif -%}
+{%- endmacro -%}
+
 {% macro off_action(pad, entry) %}
 {{ pad }}- action: {{ "light.turn_on" if entry.off_brightness else "light.turn_off" }}
 {{ pad }}  target:
@@ -74,8 +83,7 @@
     - platform: state
       entity_id: {{ sensor }}
       to: "off"
-      for:
-        minutes: 2
+      {{- off_delay("      ", entry, "off_delay_night", 2) }}
     {%- endfor %}
   condition:
     {%- for sensor in entry.triggers %}
@@ -99,8 +107,7 @@
     - platform: state
       entity_id: {{ sensor }}
       to: "off"
-      for:
-        minutes: 5
+      {{- off_delay("      ", entry, "off_delay_day", 5) }}
     {%- endfor %}
   condition:
     {%- for sensor in entry.triggers %}

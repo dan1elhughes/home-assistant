@@ -1,3 +1,23 @@
+garden_off_delay_night:
+  name: Garden lights off delay (night)
+  has_date: false
+  has_time: true
+
+garden_off_delay_day:
+  name: Garden lights off delay (day)
+  has_date: false
+  has_time: true
+
+downstairs_bathroom_off_delay_night:
+  name: Downstairs bathroom lights off delay (night)
+  has_date: false
+  has_time: true
+
+downstairs_bathroom_off_delay_day:
+  name: Downstairs bathroom lights off delay (day)
+  has_date: false
+  has_time: true
+
 wake_up_dan:
   name: Wake up time (Dan)
   has_date: false
