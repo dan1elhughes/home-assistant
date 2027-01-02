@@ -34,6 +34,10 @@ def is_number(value):
     return True
 
 
+def has_value(value):
+    return value not in (None, "", "unknown", "unavailable")
+
+
 def condition_passes(condition, states):
     if condition["condition"] == "state":
         return states.get(condition["entity_id"]) == condition["state"]
@@ -42,6 +46,7 @@ def condition_passes(condition, states):
         env.globals["is_state"] = lambda entity, state: states.get(entity) == state
         env.globals["states"] = lambda entity: states.get(entity)
         env.globals["is_number"] = is_number
+        env.globals["has_value"] = lambda entity: has_value(states.get(entity))
         return bool(env.from_string(condition["value_template"]).render())
     if condition["condition"] == "or":
         return any(condition_passes(item, states) for item in condition["conditions"])
@@ -73,15 +78,26 @@ class ZappiControlTests(unittest.TestCase):
 
     def option(self, **overrides):
         states = DEFAULTS | overrides
+        if not all(condition_passes(item, states) for item in self.control["condition"]):
+            return None
         return run_actions(self.control["action"], states)
 
-    def test_triggers_on_zoe_state_and_zappi_mode(self):
+    def test_triggers_on_zoe_state_not_on_own_output(self):
         self.assertEqual(self.control["trigger"], [{
             "platform": "state",
             "entity_id": [
-                ZAPPI, PLUG, LOCATION, BATTERY, TARGET, OFF_PEAK, FREE,
+                PLUG, LOCATION, BATTERY, TARGET, OFF_PEAK, FREE,
             ],
         }])
+
+    def test_unavailable_plug_holds_current_mode(self):
+        self.assertIsNone(self.option(**{PLUG: "unavailable", LOCATION: "home"}))
+
+    def test_unavailable_location_holds_current_mode(self):
+        self.assertIsNone(self.option(**{PLUG: "on", LOCATION: "unavailable", OFF_PEAK: "on"}))
+
+    def test_unknown_plug_holds_current_mode(self):
+        self.assertIsNone(self.option(**{PLUG: "unknown", LOCATION: "home", OFF_PEAK: "on"}))
 
     def test_zoe_at_home_off_peak_below_target_charges(self):
         self.assertEqual(

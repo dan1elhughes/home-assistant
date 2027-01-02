@@ -4,17 +4,23 @@
     Drives the Zappi from the Zoe plug state. When the Zoe is plugged in at
     home, use Fast on off-peak or free electricity while the Zoe battery is
     below input_number.zoe_charge_target, otherwise Stopped. In all other
-    cases use Fast.
+    cases use Fast. Leaves the charger unchanged when the Zoe plug or
+    location is unknown.
   trigger:
     - platform: state
       entity_id:
-        - select.myenergi_zappi_charge_mode
         - binary_sensor.wp22lxc_plug
         - device_tracker.wp22lxc_location
         - sensor.wp22lxc_battery
         - input_number.zoe_charge_target
         - binary_sensor.octopus_energy_electricity_15p0706167_2000050773706_off_peak
         - calendar.octopus_energy_a_fad3b08a_octoplus_free_electricity_session
+  condition:
+    - alias: "Zoe plug and location are known"
+      condition: template
+      value_template: >-
+        {{ has_value('binary_sensor.wp22lxc_plug')
+           and has_value('device_tracker.wp22lxc_location') }}
   action:
     - choose:
         - alias: "Zoe plugged in at home"
